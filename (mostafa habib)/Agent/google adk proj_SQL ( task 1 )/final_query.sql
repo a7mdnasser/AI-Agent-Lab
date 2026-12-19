@@ -1,0 +1,1 @@
+SELECT T2.title, ROUND(AVG(T1.grade), 1) AS avg_grade, COUNT(T1.student_id) AS num_students FROM enrollments AS T1 JOIN courses AS T2 ON T1.course_id = T2.id GROUP BY T2.id HAVING COUNT(T1.student_id) >= 2 ORDER BY avg_grade DESC LIMIT 3
